@@ -5,7 +5,6 @@ const db = require('./database');
 const port = 3000;
 const host = '127.0.0.1';
 const folder = path.join(__dirname,'public');
-
 function valid(d,orders){
   const fields={customer:100,email:150,phone:24,...(orders?{address:250}:{subject:120,message:1500})};
   if(!d || Object.entries(fields).some(([k,max])=>typeof d[k]!=='string'||!d[k].trim()||d[k].length>max))return false;
