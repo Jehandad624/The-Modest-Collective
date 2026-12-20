@@ -1,4 +1,3 @@
-// Node.js 24 includes SQLite. Everything is stored in one local file.
 const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const seed = require('./public/catalog');
