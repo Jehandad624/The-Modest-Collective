@@ -3,7 +3,6 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const seed = require('./public/catalog');
 const db = new DatabaseSync(path.join(__dirname, 'store.sqlite'));
-
 db.exec(`
   PRAGMA foreign_keys = ON;
   CREATE TABLE IF NOT EXISTS products (
