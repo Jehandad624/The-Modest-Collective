@@ -10,10 +10,12 @@ function valid(d,orders){
   if(!d || Object.entries(fields).some(([k,max])=>typeof d[k]!=='string'||!d[k].trim()||d[k].length>max))return false;
   if(d.customer.trim().length<2||!/^\+?[\d ()-]+$/.test(d.phone)||!/^\d{7,15}$/.test(d.phone.replace(/\D/g,''))||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))return false;
+
   return !orders || (d.address.trim().length>=8 && Array.isArray(d.items)&&d.items.length>0&&d.items.length<=48&&
     d.items.every(x=>x&&Number.isSafeInteger(x.id)&&x.id>0&&['S','M','L','XL'].includes(x.size)&&
       Number.isInteger(x.qty)&&x.qty>0&&x.qty<=99));
 }
+
 const server=http.createServer(async(req,res)=>{
   const json=(code,value)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(value))};
   try{
@@ -22,6 +24,7 @@ const server=http.createServer(async(req,res)=>{
     const table=url.slice(5);
     if(req.method==='GET'){
       if(['/api/posts','/api/products'].includes(url))return json(200,db.list(table));
+
       const file=url==='/'?'/index.html':url;
       if(!/^\/(images\/)?[\w.-]+\.(html|css|js|jpg)$/.test(file))return json(404,false);
       const data=await fs.promises.readFile(path.join(folder,file));
