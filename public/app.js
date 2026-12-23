@@ -13,6 +13,7 @@ async function api(table, payload) {
   if (!r.ok) throw Error('Request failed');
   return r.json();
 }
+
 function drawProducts(){
   const query = ($('#search')?.value || '').trim().toLowerCase();
   document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category));
@@ -21,6 +22,7 @@ function drawProducts(){
   $('#grid').innerHTML = visible.map(p=>`<article class="col">
     <img src="images/p${+p.id}.jpg" alt="${esc(p.category)}'s clothing">
     <h3>${esc(p.title)}</h3><div class="price">${money(p.price)}
+
     <select aria-label="Size for ${esc(p.title).replaceAll('"','&quot;')}"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></div>
     <button class="cta" data-add="${+p.id}">Add to cart</button></article>`).join('') || '<p class="col-12">No pieces match. Try another search or category.</p>';
 }
@@ -34,12 +36,14 @@ function updateBag(){
     return `<div class="rowItem"><img src="images/p${+p.id}.jpg" alt="">
       <div>${esc(p.title)} · ${esc(x.size)}<br>
       <button data-change="-1" data-index="${i}" aria-label="Decrease quantity">−</button> ${x.qty}
+
       <button data-change="1" data-index="${i}" aria-label="Increase quantity" ${x.qty>=99?'disabled':''}>+</button>
       <button data-change="-99" data-index="${i}">Remove</button></div>${money(p.price*x.qty)}</div>`;
   }).join('') + (bag.length ? `<h3>Total · ${money(total)}</h3><button id="checkout" class="cta mt-3">Checkout ⟶</button>` :
    '<p class="mt-4">Your bag is empty.</p><a class="under" href="shop.html">Shop collection ⟶</a>');
   $('#orders').hidden=true;
 }
+
 function showPosts(posts){
   $('#posts').innerHTML=posts.map((p,i)=>`<article class="col"><button data-post="${i}">
     <img alt="" src="images/${String(p.picture).replace(/[^p0-9]/g,'')}.jpg"><h3>${esc(p.title)} ↗</h3></button>
