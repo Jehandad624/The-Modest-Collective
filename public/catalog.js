@@ -21,6 +21,7 @@ const catalog = {
       "price": 6800,
       "featured": 1
     },
+
     {
       "id": 4,
       "title": "Charcoal Kameez Set",
@@ -28,6 +29,7 @@ const catalog = {
       "price": 6200,
       "featured": 1
     },
+
     {
       "id": 5,
       "title": "Noir Abaya",
@@ -35,6 +37,7 @@ const catalog = {
       "price": 7500,
       "featured": 0
     },
+
     {
       "id": 6,
       "title": "Sand Linen Overshirt",
@@ -42,6 +45,7 @@ const catalog = {
       "price": 4900,
       "featured": 0
     },
+
     {
       "id": 7,
       "title": "Pearl Embroidered Abaya",
@@ -49,6 +53,7 @@ const catalog = {
       "price": 8250,
       "featured": 0
     },
+
     {
       "id": 8,
       "title": "Midnight Kurta",
@@ -56,6 +61,7 @@ const catalog = {
       "price": 4600,
       "featured": 0
     },
+
     {
       "id": 9,
       "title": "Cocoa Abaya",
@@ -63,6 +69,7 @@ const catalog = {
       "price": 6300,
       "featured": 0
     },
+
     {
       "id": 10,
       "title": "Moss Cotton Kurta",
@@ -70,6 +77,7 @@ const catalog = {
       "price": 4200,
       "featured": 0
     },
+
     {
       "id": 11,
       "title": "Slate Belted Maxi",
@@ -77,6 +85,7 @@ const catalog = {
       "price": 6900,
       "featured": 0
     },
+
     {
       "id": 12,
       "title": "Onyx Waistcoat",
@@ -93,6 +102,7 @@ const catalog = {
       "picture": "p1",
       "description": "Olive cloth and fine gold stitching bring warmth to this full-length abaya. Pair it with an ivory scarf."
     },
+
     {
       "id": 2,
       "title": "A line of gold",
@@ -100,6 +110,7 @@ const catalog = {
       "picture": "p5",
       "description": "Fine embroidery traces the edge of a black sleeve. The pattern appears again at the hem, catching the light as you walk."
     },
+
     {
       "id": 3,
       "title": "Layers in sand",
@@ -107,6 +118,7 @@ const catalog = {
       "picture": "p6",
       "description": "An open overshirt softens the line of a plain white tee. Keep the trousers in the same sandy shade for a relaxed weekend look."
     },
+
     {
       "id": 4,
       "title": "The band collar",
@@ -114,6 +126,7 @@ const catalog = {
       "picture": "p2",
       "description": "A narrow stand collar frames the neckline of this ivory kurta. Small matching buttons keep the front simple."
     },
+
     {
       "id": 5,
       "title": "A softer blue",
@@ -121,6 +134,7 @@ const catalog = {
       "picture": "p11",
       "description": "The gathered neckline and long skirt give this slate dress a soft drape. Tie the matching belt loosely at the waist."
     },
+
     {
       "id": 6,
       "title": "Dressed for dinner",
